@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
-                        //recebe o handle editar do usuario
+                        //recebe o handle editar do usuario , e o refresh para atualizar a lista quando alguem for cadastrado
 function ListaUsuario({ handleEditar, handleRefresh }) {
   const [usuarios, setUsuarios] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -17,7 +17,7 @@ function ListaUsuario({ handleEditar, handleRefresh }) {
     const statusMatch = filtroStatus === "" || usuario.status === filtroStatus;
     return nomeMatch && cpfMatch && emailMatch && statusMatch;
   });
-
+                         //serve para que wesse função nao fique renderizando toda vez
   const buscarUsuarios = useCallback(() => {
     setLoading(true);
     axios.get("http://localhost:8080/usuarios")

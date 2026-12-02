@@ -22,6 +22,7 @@ function Usuario() {
   const handleEditar = (usuario) => {
     setUsuarioParaEditar(usuario);
     setShow(true);
+  
   };
 
   const handleSalvar = () => {
